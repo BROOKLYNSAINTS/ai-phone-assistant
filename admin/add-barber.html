@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Add Barber - AI Phone Assistant</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      body {
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+          sans-serif;
+        max-width: 800px;
+        margin: 40px auto;
+        padding: 0 16px;
+        background: #f5f5f5;
+      }
+      h1 {
+        text-align: center;
+      }
+      form {
+        background: #ffffff;
+        padding: 24px;
+        border-radius: 8px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      }
+      fieldset {
+        border: 1px solid #ddd;
+        padding: 16px;
+        margin-bottom: 20px;
+        border-radius: 6px;
+      }
+      legend {
+        font-weight: 600;
+        padding: 0 4px;
+      }
+      label {
+        display: block;
+        font-size: 14px;
+        margin-bottom: 4px;
+        margin-top: 12px;
+      }
+      input,
+      select,
+      textarea {
+        width: 100%;
+        padding: 8px;
+        border-radius: 4px;
+        border: 1px solid #ccc;
+        font-size: 14px;
+        box-sizing: border-box;
+      }
+      small {
+        display: block;
+        color: #666;
+        margin-top: 2px;
+      }
+      button {
+        display: inline-block;
+        padding: 10px 18px;
+        border-radius: 4px;
+        border: none;
+        background: #111827;
+        color: #fff;
+        font-size: 15px;
+        cursor: pointer;
+      }
+      button:hover {
+        background: #0f172a;
+      }
+      .row {
+        display: flex;
+        gap: 12px;
+      }
+      .row > div {
+        flex: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Add Barber to AI Phone Assistant</h1>
+
+    <form method="POST" action="/api/admin/add-barber">
+      <fieldset>
+        <legend>Twilio & Business Identity</legend>
+
+        <label for="twilioPhoneNumber">Twilio Phone Number (To)</label>
+        <input
+          id="twilioPhoneNumber"
+          name="twilioPhoneNumber"
+          type="text"
+          placeholder="+15513023127"
+          required
+        />
+        <small>The exact Twilio number customers call (E.164 format).</small>
+
+        <label for="businessName">Business / Shop Name</label>
+        <input
+          id="businessName"
+          name="businessName"
+          type="text"
+          placeholder="Joe's Barber Shop"
+          required
+        />
+
+        <label for="timezone">Timezone</label>
+        <input
+          id="timezone"
+          name="timezone"
+          type="text"
+          placeholder="America/New_York"
+          value="America/New_York"
+        />
+      </fieldset>
+
+      <fieldset>
+        <legend>Barber Profile (link to existing Barber app)</legend>
+
+        <label for="barberId">Barber ID (from Firestore users collection)</label>
+        <input
+          id="barberId"
+          name="barberId"
+          type="text"
+          placeholder="kEaw0wPuEUUEKsY0eyN1KrK3fnA2"
+        />
+        <small>
+          Use the Firestore user doc ID for this barber so appointments appear in
+          their existing app calendar.
+        </small>
+
+        <label for="barberName">Barber Name</label>
+        <input
+          id="barberName"
+          name="barberName"
+          type="text"
+          placeholder="Joe Barber"
+        />
+
+        <label for="barberPhone">Barber Phone</label>
+        <input
+          id="barberPhone"
+          name="barberPhone"
+          type="text"
+          placeholder="7182161000"
+        />
+
+        <label for="barberAddress">Barber Address</label>
+        <input
+          id="barberAddress"
+          name="barberAddress"
+          type="text"
+          placeholder="1700 Troy Ave Brooklyn New York"
+        />
+      </fieldset>
+
+      <fieldset>
+        <legend>Call Experience</legend>
+
+        <label for="greeting">Greeting</label>
+        <textarea
+          id="greeting"
+          name="greeting"
+          rows="2"
+          placeholder="Hi, thanks for calling Joe's Barber Shop."
+        ></textarea>
+
+        <label for="hoursText">Hours Text</label>
+        <textarea
+          id="hoursText"
+          name="hoursText"
+          rows="2"
+          placeholder="We are open Tuesday through Saturday, 10 AM to 7 PM."
+        ></textarea>
+      </fieldset>
+
+      <fieldset>
+        <legend>Services (up to 3)</legend>
+
+        <div class="row">
+          <div>
+            <h4>Service 1</h4>
+            <label for="service1Id">Service 1 ID</label>
+            <input
+              id="service1Id"
+              name="service1Id"
+              type="text"
+              placeholder="bald-head"
+            />
+
+            <label for="service1Name">Service 1 Name</label>
+            <input
+              id="service1Name"
+              name="service1Name"
+              type="text"
+              placeholder="Bald Head"
+            />
+
+            <label for="service1DurationMinutes">Duration (minutes)</label>
+            <input
+              id="service1DurationMinutes"
+              name="service1DurationMinutes"
+              type="number"
+              placeholder="30"
+            />
+
+            <label for="service1Price">Price</label>
+            <input
+              id="service1Price"
+              name="service1Price"
+              type="number"
+              step="0.01"
+              placeholder="20"
+            />
+          </div>
+
+          <div>
+            <h4>Service 2</h4>
+            <label for="service2Id">Service 2 ID</label>
+            <input
+              id="service2Id"
+              name="service2Id"
+              type="text"
+              placeholder="shape-up"
+            />
+
+            <label for="service2Name">Service 2 Name</label>
+            <input
+              id="service2Name"
+              name="service2Name"
+              type="text"
+              placeholder="Shape Up"
+            />
+
+            <label for="service2DurationMinutes">Duration (minutes)</label>
+            <input
+              id="service2DurationMinutes"
+              name="service2DurationMinutes"
+              type="number"
+              placeholder="20"
+            />
+
+            <label for="service2Price">Price</label>
+            <input
+              id="service2Price"
+              name="service2Price"
+              type="number"
+              step="0.01"
+              placeholder="15"
+            />
+          </div>
+
+          <div>
+            <h4>Service 3</h4>
+            <label for="service3Id">Service 3 ID</label>
+            <input
+              id="service3Id"
+              name="service3Id"
+              type="text"
+              placeholder="razor-shave"
+            />
+
+            <label for="service3Name">Service 3 Name</label>
+            <input
+              id="service3Name"
+              name="service3Name"
+              type="text"
+              placeholder="Razor Shave"
+            />
+
+            <label for="service3DurationMinutes">Duration (minutes)</label>
+            <input
+              id="service3DurationMinutes"
+              name="service3DurationMinutes"
+              type="number"
+              placeholder="30"
+            />
+
+            <label for="service3Price">Price</label>
+            <input
+              id="service3Price"
+              name="service3Price"
+              type="number"
+              step="0.01"
+              placeholder="25"
+            />
+          </div>
+        </div>
+      </fieldset>
+
+      <button type="submit">Save Barber</button>
+    </form>
+  </body>
+</html>
